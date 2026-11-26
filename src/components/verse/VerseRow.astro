@@ -36,7 +36,7 @@ const translations: string[] = verse.data.translation.split(/(\d+\))/)
     <span class="mx-2 text-3xl lg:text-4xl text-accent font-bold">{toArabicNum(`${verse.data.verse}`)}</span>
   </p>
   <p class="verse-translation leading-relaxed text-neutral-700">
-    {translations.filter(text => !/^\d+\)$/.test(text)).map(text => text)}
+    <span class="text-accent font-medium">{verse.data.verse}</span>. {translations.filter(text => !/^\d+\)$/.test(text)).map(text => text)}
   </p>      
   <div class="flex gap-4 justify-end lg:justify-start">
     {withTafsirButton && chapter && <BaseLink tag="a" href={`${base}/${chapter.data.slug}/${verse.data.verse}`} icon="tabler:book">Tafsir</BaseLink>}
