@@ -30,7 +30,7 @@ const translations: string[] = verse.data.translation.split(/(\d+\))/)
   .filter(Boolean)
 ---
 
-<div id={verse.data.verse} class="space-y-4 pb-6 lg:pb-8 border-b-2 border-dashed border-neutral-200">
+<div id={verse.data.verse} class="space-y-4 pb-6 lg:pb-8 border-b-2 border-dashed border-neutral-200 scroll-mt-24">
   <p dir="rtl" class="text-2xl sm:text-3xl leading-loose">
     <span class="verse-text text-neutral-900">{verse.data.text}</span> 
     <span class="mx-2 text-3xl lg:text-4xl text-accent font-bold">{toArabicNum(`${verse.data.verse}`)}</span>

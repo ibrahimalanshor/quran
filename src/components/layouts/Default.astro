@@ -72,7 +72,7 @@ const account = {
           <div class="sm:flex items-center gap-2 hidden">
             <BaseSelect aria-label="Pilih Surah" id="chapter-select">
               <option selected disabled>Pilih Surah</option>
-              {chapters.map(chapter => <option selected={Astro.url.pathname === `${base}/${chapter.data.slug}`} value={`${base}/${chapter.data.slug}`}>{chapter.id}. {chapter.data.latin}</link>)}
+              {chapters.map(chapter => <option selected={Astro.url.pathname.replace(/\/$/, '') === `${base}/${chapter.data.slug}`} value={`${base}/${chapter.data.slug}`}>{chapter.id}. {chapter.data.latin}</link>)}
             </BaseSelect>
             {verseLength && <BaseSelect aria-label="Loncat ke Ayat" class="select-ayat">
               <option selected disabled>Ayat</option>
@@ -105,7 +105,7 @@ const account = {
           <label for="chapter-filter-mobile-select" class="text-neutral-700">Pilih Surah</label>
           <BaseSelect aria-label="Pilih Surah" id="chapter-filter-mobile-select" name="chapter" required>
             <option selected disabled>Pilih Surah</option>
-            {chapters.map(chapter => <option data-verses={chapter.data.verses} selected={Astro.url.pathname === `${base}/${chapter.data.slug}`} value={`${base}/${chapter.data.slug}`}>{chapter.id}. {chapter.data.latin}</link>)}
+            {chapters.map(chapter => <option data-verses={chapter.data.verses} selected={Astro.url.pathname.replace(/\/$/, '') === `${base}/${chapter.data.slug}`} value={`${base}/${chapter.data.slug}`}>{chapter.id}. {chapter.data.latin}</link>)}
           </BaseSelect>
         </div>
         <div class="flex flex-col gap-1">
@@ -126,12 +126,13 @@ const account = {
       const verseFilterMobileSelect = document.getElementById('verse-filter-mobile-select') as HTMLSelectElement
       const chapterilterMobileButton = document.getElementById('chapter-filter-mobile-button') as HTMLButtonElement
       const chapterFilterMobileModal = document.getElementById('chapter-filter-mobile-modal') as HTMLDivElement
+      const selectAyat = document.querySelectorAll('.select-ayat')
 
       chapterSelect?.addEventListener('change', e => {
         window.location.href = (e.target as HTMLSelectElement).value
       })
 
-      document.querySelectorAll('.select-ayat')
+      selectAyat
         .forEach(select => {
           select.addEventListener('change', e => {
             const value = (e.target as HTMLSelectElement).value
@@ -140,6 +141,8 @@ const account = {
 
             if (ayatEl) {
               ayatEl.scrollIntoView({ behavior: 'smooth' })
+
+              selectAyat.forEach(item => (item as HTMLSelectElement).value = value)
             }
           })
         })
