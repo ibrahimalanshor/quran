@@ -126,12 +126,13 @@ const account = {
       const verseFilterMobileSelect = document.getElementById('verse-filter-mobile-select') as HTMLSelectElement
       const chapterilterMobileButton = document.getElementById('chapter-filter-mobile-button') as HTMLButtonElement
       const chapterFilterMobileModal = document.getElementById('chapter-filter-mobile-modal') as HTMLDivElement
+      const selectAyat = document.querySelectorAll('.select-ayat')
 
       chapterSelect?.addEventListener('change', e => {
         window.location.href = (e.target as HTMLSelectElement).value
       })
 
-      document.querySelectorAll('.select-ayat')
+      selectAyat
         .forEach(select => {
           select.addEventListener('change', e => {
             const value = (e.target as HTMLSelectElement).value
@@ -140,6 +141,8 @@ const account = {
 
             if (ayatEl) {
               ayatEl.scrollIntoView({ behavior: 'smooth' })
+
+              selectAyat.forEach(item => (item as HTMLSelectElement).value = value)
             }
           })
         })
